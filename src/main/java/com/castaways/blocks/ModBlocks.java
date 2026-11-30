@@ -58,7 +58,7 @@ public class ModBlocks {
     public static final Block COCONUT = registerBlockOnly("coconut", CoconutBlock::new,
             AbstractBlock.Settings.copy(Blocks.COCOA));
 
-    //TEMP BLOCK TO SATISFY DROP TABLE
+
     public static final Block PALM_SAPLING = register("palm_sapling",
             settings -> new PalmSaplingBlock(ModSaplingGenerators.PALM, settings),
             AbstractBlock.Settings.copy(Blocks.OAK_SAPLING));

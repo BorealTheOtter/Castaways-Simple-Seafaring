@@ -26,7 +26,7 @@ public class ModConfiguredFeatures {
 
         register(context, PALM_KEY, Feature.TREE, new TreeFeatureConfig.Builder(
                 BlockStateProvider.of(ModBlocks.PALM_LOG),
-                new PalmTrunkPlacer(6,5,7),
+                new PalmTrunkPlacer(6,3,3),
 
                 BlockStateProvider.of(ModBlocks.PALM_LEAVES),
                 new BlobFoliagePlacer(ConstantIntProvider.create(4), ConstantIntProvider.create(1), 3), //TODO: Replace with PalmFoliagePlacer

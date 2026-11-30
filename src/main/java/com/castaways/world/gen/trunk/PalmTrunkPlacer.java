@@ -2,10 +2,7 @@ package com.castaways.world.gen.trunk;
 
 import com.castaways.world.gen.type.ModTrunkPlacerType;
 import com.google.common.collect.Lists;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.AirBlock;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.block.*;
 import net.minecraft.predicate.block.BlockStatePredicate;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -42,13 +39,9 @@ public class PalmTrunkPlacer extends TrunkPlacer {
 
     @Override
     public List<FoliagePlacer.TreeNode> generate(TestableWorld world, BiConsumer<BlockPos, BlockState> replacer, Random random, int height, BlockPos startPos, TreeFeatureConfig config) {
-        if(world.testBlockState(startPos.down(), state -> state.isOf(Blocks.GRASS_BLOCK))) {
-            setToDirt(world, replacer, random, startPos.down(), config);
-        }
         
         Direction direction = getDirectionToLean(world, startPos);
         int leanWeight = getInterference(world, startPos, direction.getOpposite());
-        if(leanWeight == 0) {leanWeight = 1;}
         BlockPos.Mutable mutable = startPos.mutableCopy();
         
         int realHeight = height - 1;
@@ -60,12 +53,16 @@ public class PalmTrunkPlacer extends TrunkPlacer {
         float changeInLeanDivisor = 0;
 
         if(height < 7) changeInLeanDivisor = 2.4f;
-        else if(height >= 7 && height < 10) changeInLeanDivisor = 3f;
+        else if(height >= 7 && height < 9) changeInLeanDivisor = 3f;
         else changeInLeanDivisor = 3.5f;
+
+        List<BlockPos> positions = Lists.newArrayList();
 
         for (int i = 0; i < realHeight; i++) {
             if (TreeFeature.canReplace(world, mutable)) {
-                this.getAndSetState(world, replacer, random, mutable, config);
+                positions.add(mutable.mutableCopy());
+            }else{
+                return list;
             }
 
             if(doLean > 1.0f){
@@ -74,7 +71,7 @@ public class PalmTrunkPlacer extends TrunkPlacer {
 
                 if(i < realHeight / changeInLeanDivisor){
                     leanChange *= 0.85f;
-                }else if (i < realHeight / changeInLeanDivisor / 2){
+                }else if (i < realHeight / changeInLeanDivisor){
                     leanChange *= 0.25f;
                 }else{
                     leanChange *= 0.05f;
@@ -87,7 +84,11 @@ public class PalmTrunkPlacer extends TrunkPlacer {
             mutable.move(Direction.UP);
         }
 
-//        list.add(new FoliagePlacer.TreeNode(mutable.toImmutable(), 0, false));
+        for(BlockPos pos : positions){
+            this.getAndSetState(world, replacer, random, pos, config);
+        }
+
+        list.add(new FoliagePlacer.TreeNode(mutable.toImmutable(), 0, false));
 
         BlockPos.Mutable mutable1 = mutable.mutableCopy();
         BlockPos.Mutable mutable2 = mutable.mutableCopy();
@@ -105,11 +106,21 @@ public class PalmTrunkPlacer extends TrunkPlacer {
         mutable1.move(directionTop1);
         mutable2.move(directionTop2);
 
+        Direction.Axis axis1 = directionTop1.getAxis();
+        Direction.Axis axis2 = directionTop2.getAxis();
+
         if (TreeFeature.canReplace(world, mutable1)) {
-            this.getAndSetState(world, replacer, random, mutable1, config);
+            BlockState state = config.trunkProvider.get(random, mutable1).with(PillarBlock.AXIS, axis1);
+            replacer.accept(mutable1.toImmutable(), state);
         }
+
         if (TreeFeature.canReplace(world, mutable2)) {
-            this.getAndSetState(world, replacer, random, mutable2, config);
+            BlockState state = config.trunkProvider.get(random, mutable2).with(PillarBlock.AXIS, axis2);
+            replacer.accept(mutable2.toImmutable(), state);
+        }
+
+        if(world.testBlockState(startPos.down(), state -> state.isOf(Blocks.GRASS_BLOCK))) {
+            setToDirt(world, replacer, random, startPos.down(), config);
         }
 
         return list;
