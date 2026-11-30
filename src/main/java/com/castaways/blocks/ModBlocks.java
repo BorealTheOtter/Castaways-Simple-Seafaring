@@ -63,6 +63,18 @@ public class ModBlocks {
             settings -> new PalmSaplingBlock(ModSaplingGenerators.PALM, settings),
             AbstractBlock.Settings.copy(Blocks.OAK_SAPLING));
 
+    public static final Block PALM_STAIRS = register("palm_stairs",
+            settings -> new StairsBlock(ModBlocks.PALM_PLANKS.getDefaultState(), settings),
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_SLAB = register("palm_slab",
+            SlabBlock::new,
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_FENCE = register("palm_fence",
+            FenceBlock::new,
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
 
     private static Block register(String name, Function<AbstractBlock.Settings, Block> factory,
                                   AbstractBlock.Settings settings) {
@@ -103,7 +115,10 @@ public class ModBlocks {
         // Leaves
         flammableRegistry.add(PALM_LEAVES, 30, 60);
 
-        // Planks
+        // Planks and adjacent
         flammableRegistry.add(PALM_PLANKS, 5, 20);
+        flammableRegistry.add(PALM_STAIRS, 5, 20);
+        flammableRegistry.add(PALM_SLAB, 5, 20);
+        flammableRegistry.add(PALM_FENCE, 5, 20);
     }
 }

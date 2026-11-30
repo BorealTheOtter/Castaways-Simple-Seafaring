@@ -33,6 +33,9 @@ public class ModItems {
                 entries.add(ModBlocks.PALM_LEAVES);
                 entries.add(ModBlocks.PALM_SAPLING);
                 entries.add(ModBlocks.PALM_PLANKS);
+                entries.add(ModBlocks.PALM_STAIRS);
+                entries.add(ModBlocks.PALM_SLAB);
+                entries.add(ModBlocks.PALM_FENCE);
                 //ITEMS
                 entries.add(ModItems.COCONUT);
                 entries.add(ModItems.SEAL_SPAWN_EGG);
@@ -52,6 +55,9 @@ public class ModItems {
             builder.add(ModBlocks.PALM_SAPLING, 100);
             builder.add(ModBlocks.PALM_PLANKS, 300);
             builder.add(ModBlocks.PALM_LEAVES, 1);
+            builder.add(ModBlocks.PALM_STAIRS, 300);
+            builder.add(ModBlocks.PALM_SLAB, 150);
+            builder.add(ModBlocks.PALM_FENCE, 300);
         });
     }
 
