@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "simple-seafaring:block/palm_planks",
+    "side": "simple-seafaring:block/palm_planks",
+    "top": "simple-seafaring:block/palm_planks"
+  }
+}
