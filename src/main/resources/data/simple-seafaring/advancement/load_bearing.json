@@ -1,0 +1,20 @@
+{
+  "parent": "simple-seafaring:castaway",
+  "display": {
+    "icon": { "id": "simple-seafaring:coconut" },
+    "title": { "translate": "advancements.simple-seafaring.load_bearing.title" },
+    "description": { "translate": "advancements.simple-seafaring.load_bearing.description" },
+    "frame": "task"
+  },
+  "criteria": {
+    "coconut": {
+      "conditions": {
+        "item": {
+          "items": "simple-seafaring:coconut"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [["coconut"]]
+}
