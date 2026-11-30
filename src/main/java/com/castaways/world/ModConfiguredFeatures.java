@@ -2,6 +2,7 @@ package com.castaways.world;
 
 import com.castaways.SimpleSeafaring;
 import com.castaways.blocks.ModBlocks;
+import com.castaways.world.gen.trunk.PalmTrunkPlacer;
 import net.minecraft.block.Blocks;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -25,12 +26,12 @@ public class ModConfiguredFeatures {
 
         register(context, PALM_KEY, Feature.TREE, new TreeFeatureConfig.Builder(
                 BlockStateProvider.of(ModBlocks.PALM_LOG),
-                new StraightTrunkPlacer(11,7,5), //TODO: Replace with PalmTrunkPlacer
+                new PalmTrunkPlacer(6,3,3),
 
                 BlockStateProvider.of(ModBlocks.PALM_LEAVES),
                 new BlobFoliagePlacer(ConstantIntProvider.create(4), ConstantIntProvider.create(1), 3), //TODO: Replace with PalmFoliagePlacer
 
-                new TwoLayersFeatureSize(4,1,2)).dirtProvider(BlockStateProvider.of(Blocks.SAND)).build());
+                new TwoLayersFeatureSize(5,0,0)).build());
     }
 
     public static RegistryKey<ConfiguredFeature<?, ?>> registerKey(String name){
