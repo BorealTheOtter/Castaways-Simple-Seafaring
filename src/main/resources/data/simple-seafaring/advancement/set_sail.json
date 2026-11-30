@@ -1,5 +1,5 @@
 {
-  "parent": "simple-seafaring:castaways",
+  "parent": "simple-seafaring:castaway",
   "display": {
     "icon": { "id": "simple-seafaring:palm_boat" },
     "title": { "translate": "advancements.simple-seafaring.set_sail.title" },
