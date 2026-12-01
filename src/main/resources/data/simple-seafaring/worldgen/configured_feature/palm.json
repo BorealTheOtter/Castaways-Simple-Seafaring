@@ -9,8 +9,7 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:blob_foliage_placer",
-      "height": 3,
+      "type": "simple-seafaring:palm_foliage_placer",
       "offset": 1,
       "radius": 4
     },
