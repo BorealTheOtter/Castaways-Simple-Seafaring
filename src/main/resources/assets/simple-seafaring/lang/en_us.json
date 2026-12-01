@@ -20,5 +20,8 @@
   "advancements.simple-seafaring.set_sail.title": "Set Sail",
   "advancements.simple-seafaring.set_sail.description": "Craft a Palm boat and climb aboard",
   "advancements.simple-seafaring.load_bearing.title": "Load Bearing",
-  "advancements.simple-seafaring.load_bearing.description": "Eat a Coconut"
+  "advancements.simple-seafaring.load_bearing.description": "Eat a Coconut",
+
+  "advancements.simple-seafaring.seaweed_armor.title": "Kelp Fashion",
+  "advancements.simple-seafaring.seaweed_armor.description": "Craft a seaweed headband or skirt"
 }
