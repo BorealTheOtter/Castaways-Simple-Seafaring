@@ -1,0 +1,23 @@
+{
+  "parent": "simple-seafaring:castaway",
+  "display": {
+    "icon": { "id": "simple-seafaring:seaweed_headband" },
+    "title": { "translate": "advancements.simple-seafaring.seaweed_armor.title" },
+    "description": { "translate": "advancements.simple-seafaring.seaweed_armor.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_headband": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": { "recipe_id": "simple-seafaring:seaweed_headband" }
+    },
+    "has_skirt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions":  { "recipe_id": "simple-seafaring:seaweed_skirt" }
+    }
+  },
+  "requirements": [["has_headband", "has_skirt"]]
+}
