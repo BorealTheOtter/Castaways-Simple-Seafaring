@@ -2,6 +2,7 @@ package com.castaways.world;
 
 import com.castaways.SimpleSeafaring;
 import com.castaways.blocks.ModBlocks;
+import com.castaways.world.gen.foliage.PalmFoliagePlacer;
 import com.castaways.world.gen.trunk.PalmTrunkPlacer;
 import net.minecraft.block.Blocks;
 import net.minecraft.registry.RegistryKey;
@@ -29,7 +30,7 @@ public class ModConfiguredFeatures {
                 new PalmTrunkPlacer(6,3,3),
 
                 BlockStateProvider.of(ModBlocks.PALM_LEAVES),
-                new BlobFoliagePlacer(ConstantIntProvider.create(4), ConstantIntProvider.create(1), 3), //TODO: Replace with PalmFoliagePlacer
+                new PalmFoliagePlacer(ConstantIntProvider.create(4), ConstantIntProvider.create(1)),
 
                 new TwoLayersFeatureSize(5,0,0)).build());
     }

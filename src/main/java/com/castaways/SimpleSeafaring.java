@@ -4,6 +4,7 @@ import com.castaways.blocks.ModBlocks;
 import com.castaways.entity.ModEntityType;
 import com.castaways.item.ModItems;
 import com.castaways.world.gen.ModWorldGeneration;
+import com.castaways.world.gen.type.ModFoliagePlacerType;
 import com.castaways.world.gen.type.ModTrunkPlacerType;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
@@ -32,6 +33,7 @@ public class SimpleSeafaring implements ModInitializer {
 		ModEntityType.initialize();
 
         ModTrunkPlacerType.initialize();
+        ModFoliagePlacerType.initialize();
 
 		ModItems.registerItemGroups();
         ModItems.registerFuels();

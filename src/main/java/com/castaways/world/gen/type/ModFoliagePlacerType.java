@@ -10,4 +10,8 @@ import net.minecraft.world.gen.trunk.TrunkPlacerType;
 
 public class ModFoliagePlacerType {
     public static final FoliagePlacerType<PalmFoliagePlacer> PALM_FOLIAGE_PLACER = Registry.register(Registries.FOLIAGE_PLACER_TYPE, SimpleSeafaring.id("palm_foliage_placer"), new FoliagePlacerType<>(PalmFoliagePlacer.CODEC));
+
+    public static void initialize(){
+
+    }
 }
