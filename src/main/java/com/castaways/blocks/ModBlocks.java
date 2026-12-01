@@ -100,6 +100,14 @@ public class ModBlocks {
             settings -> new WallSignBlock(PALM_WOOD_TYPE, settings),
             AbstractBlock.Settings.copy(Blocks.OAK_WALL_SIGN).lootTable(PALM_SIGN.getLootTableKey()));
 
+    public static final Block PALM_DOOR = registerBlockOnly("palm_door",
+            settings -> new DoorBlock(BlockSetType.OAK, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_DOOR));
+
+    public static final Block PALM_TRAPDOOR = register("palm_trapdoor",
+            settings -> new TrapdoorBlock(BlockSetType.OAK, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_TRAPDOOR));
+
     private static Block register(String name, Function<AbstractBlock.Settings, Block> factory,
                                   AbstractBlock.Settings settings) {
         Identifier id = Identifier.of(SimpleSeafaring.MOD_ID, name);
