@@ -36,6 +36,10 @@ public class ModItems {
                 entries.add(ModBlocks.PALM_STAIRS);
                 entries.add(ModBlocks.PALM_SLAB);
                 entries.add(ModBlocks.PALM_FENCE);
+                entries.add(ModBlocks.PALM_FENCE_GATE);
+                entries.add(ModBlocks.PALM_BUTTON);
+                entries.add(ModBlocks.PALM_PRESSURE_PLATE);
+                entries.add(ModItems.PALM_SIGN);
                 //ITEMS
                 entries.add(ModItems.COCONUT);
                 entries.add(ModItems.SEAL_SPAWN_EGG);
@@ -58,6 +62,10 @@ public class ModItems {
             builder.add(ModBlocks.PALM_STAIRS, 300);
             builder.add(ModBlocks.PALM_SLAB, 150);
             builder.add(ModBlocks.PALM_FENCE, 300);
+            builder.add(ModBlocks.PALM_FENCE_GATE, 300);
+            builder.add(ModBlocks.PALM_BUTTON, 100);
+            builder.add(ModBlocks.PALM_PRESSURE_PLATE, 300);
+            builder.add(ModItems.PALM_SIGN, 200);
         });
     }
 
@@ -86,4 +94,8 @@ public class ModItems {
 
     public static final Item PALM_BOAT = register("palm_boat", settings -> new BoatItem(ModEntityType.PALM_BOAT, settings), new Item.Settings().maxCount(1));
     public static final Item PALM_CHEST_BOAT = register("palm_chest_boat", settings -> new BoatItem(ModEntityType.PALM_CHEST_BOAT, settings), new Item.Settings().maxCount(1));
+
+    public static final Item PALM_SIGN = register("palm_sign",
+            settings -> new SignItem(ModBlocks.PALM_SIGN, ModBlocks.PALM_WALL_SIGN, settings),
+            new Item.Settings().maxCount(16).useBlockPrefixedTranslationKey());
 }

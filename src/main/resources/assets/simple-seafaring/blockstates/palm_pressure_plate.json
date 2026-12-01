@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "simple-seafaring:block/palm_pressure_plate"
+    },
+    "powered=true": {
+      "model": "simple-seafaring:block/palm_pressure_plate_down"
+    }
+  }
+}
