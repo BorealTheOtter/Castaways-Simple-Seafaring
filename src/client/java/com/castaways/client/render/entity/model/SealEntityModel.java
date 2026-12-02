@@ -1,12 +1,12 @@
-package com.castaways.client.entity;
+package com.castaways.client.render.entity.model;
 import net.minecraft.client.model.*;
 import net.minecraft.client.render.entity.model.*;
 import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 // Made with Blockbench 5.2.2
 // Updated for Minecraft 1.21.11 Yarn
-public class Seal extends EntityModel<LivingEntityRenderState> {
+public class SealEntityModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart bb_main;
-    public Seal(ModelPart root) {
+    public SealEntityModel(ModelPart root) {
         super(root);
         this.bb_main = root.getChild("bb_main");
     }

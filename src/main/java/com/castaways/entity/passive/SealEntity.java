@@ -1,4 +1,4 @@
-package com.castaways.entity;
+package com.castaways.entity.passive;
 
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.LookAroundGoal;

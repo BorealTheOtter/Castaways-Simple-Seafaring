@@ -2,14 +2,16 @@ package com.castaways;
 
 import com.castaways.blocks.ModBlocks;
 import com.castaways.entity.ModEntityType;
+import com.castaways.entity.passive.SealEntity;
+import com.castaways.entity.passive.CrabEntity;
 import com.castaways.item.ModItems;
 import com.castaways.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.castaways.blocks.ModBlocks;
 
 public class SimpleSeafaring implements ModInitializer {
 	public static final String MOD_ID = "simple-seafaring";
@@ -29,6 +31,9 @@ public class SimpleSeafaring implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
         ModBlocks.initialize();
 		ModEntityType.initialize();
+		FabricDefaultAttributeRegistry.register(ModEntityType.SEAL, SealEntity.createSealAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntityType.CRAB, CrabEntity.createCrabAttributes());
+
 
 		ModItems.registerItemGroups();
         ModItems.registerFuels();
