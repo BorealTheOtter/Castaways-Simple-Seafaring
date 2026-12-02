@@ -24,4 +24,17 @@ public class CrabEntityRenderer extends MobEntityRenderer<CrabEntity, CrabEntity
     public Identifier getTexture(CrabEntityRenderState state) {
         return TEXTURE;
     }
+
+    @Override
+    public void updateRenderState(CrabEntity livingEntity, CrabEntityRenderState livingEntityRenderState, float f) {
+        super.updateRenderState(livingEntity, livingEntityRenderState, f);
+        livingEntityRenderState.scuttleRight = livingEntity.isScuttleRight();
+        livingEntityRenderState.isMoving = livingEntity.isMoving();
+
+        if (livingEntityRenderState.isMoving){
+           float targetOffset = livingEntityRenderState.scuttleRight ? -90.0f : 90.0f;
+           livingEntityRenderState.bodyYaw += targetOffset;
+           livingEntityRenderState.relativeHeadYaw = 0.0f;
+        }
+    }
 }
