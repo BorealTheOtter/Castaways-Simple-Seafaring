@@ -2,8 +2,10 @@ package com.castaways.blocks;
 
 
 import com.castaways.world.tree.ModSaplingGenerators;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.block.*;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.enums.NoteBlockInstrument;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -19,6 +21,9 @@ import com.castaways.SimpleSeafaring;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
 public class ModBlocks {
+
+    public static final WoodType PALM_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK)
+            .register(SimpleSeafaring.id("palm"), BlockSetType.OAK);
 
     public static final Block STRIPPED_PALM_LOG = register("stripped_palm_log", PillarBlock::new,
             AbstractBlock.Settings.copy(Blocks.STRIPPED_OAK_LOG)
@@ -58,11 +63,50 @@ public class ModBlocks {
     public static final Block COCONUT = registerBlockOnly("coconut", CoconutBlock::new,
             AbstractBlock.Settings.copy(Blocks.COCOA));
 
-    //TEMP BLOCK TO SATISFY DROP TABLE
+
     public static final Block PALM_SAPLING = register("palm_sapling",
             settings -> new PalmSaplingBlock(ModSaplingGenerators.PALM, settings),
             AbstractBlock.Settings.copy(Blocks.OAK_SAPLING));
 
+    public static final Block PALM_STAIRS = register("palm_stairs",
+            settings -> new StairsBlock(ModBlocks.PALM_PLANKS.getDefaultState(), settings),
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_SLAB = register("palm_slab",
+            SlabBlock::new,
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_FENCE = register("palm_fence",
+            FenceBlock::new,
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_FENCE_GATE = register("palm_fence_gate",
+            settings -> new FenceGateBlock(WoodType.OAK, settings),
+            AbstractBlock.Settings.copy(ModBlocks.PALM_PLANKS));
+
+    public static final Block PALM_BUTTON = register("palm_button",
+            settings -> new ButtonBlock(BlockSetType.OAK, 30, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_BUTTON));
+
+    public static final Block PALM_PRESSURE_PLATE = register("palm_pressure_plate",
+            settings -> new PressurePlateBlock(BlockSetType.OAK, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_PRESSURE_PLATE));
+
+    public static final Block PALM_SIGN = registerBlockOnly("palm_sign",
+            settings -> new SignBlock(PALM_WOOD_TYPE, settings),
+            AbstractBlock.Settings.copy(Blocks.OAK_SIGN));
+
+    public static final Block PALM_WALL_SIGN = registerBlockOnly("palm_wall_sign",
+            settings -> new WallSignBlock(PALM_WOOD_TYPE, settings),
+            AbstractBlock.Settings.copy(Blocks.OAK_WALL_SIGN).lootTable(PALM_SIGN.getLootTableKey()));
+
+    public static final Block PALM_DOOR = registerBlockOnly("palm_door",
+            settings -> new DoorBlock(BlockSetType.OAK, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_DOOR));
+
+    public static final Block PALM_TRAPDOOR = register("palm_trapdoor",
+            settings -> new TrapdoorBlock(BlockSetType.OAK, settings) {},
+            AbstractBlock.Settings.copy(Blocks.OAK_TRAPDOOR));
 
     private static Block register(String name, Function<AbstractBlock.Settings, Block> factory,
                                   AbstractBlock.Settings settings) {
@@ -90,7 +134,8 @@ public class ModBlocks {
     public static void initialize() {
         StrippableBlockRegistry.register(PALM_LOG, STRIPPED_PALM_LOG);
 
-
+        BlockEntityType.SIGN.addSupportedBlock(PALM_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(PALM_WALL_SIGN);
         //Flammable registry
         FlammableBlockRegistry flammableRegistry = FlammableBlockRegistry.getDefaultInstance();
 
@@ -103,7 +148,11 @@ public class ModBlocks {
         // Leaves
         flammableRegistry.add(PALM_LEAVES, 30, 60);
 
-        // Planks
+        // Planks and adjacent
         flammableRegistry.add(PALM_PLANKS, 5, 20);
+        flammableRegistry.add(PALM_STAIRS, 5, 20);
+        flammableRegistry.add(PALM_SLAB, 5, 20);
+        flammableRegistry.add(PALM_FENCE, 5, 20);
+        flammableRegistry.add(PALM_FENCE_GATE, 5, 20);
     }
 }

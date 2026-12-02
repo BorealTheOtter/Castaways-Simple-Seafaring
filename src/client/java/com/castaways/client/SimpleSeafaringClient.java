@@ -14,6 +14,10 @@ public class SimpleSeafaringClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
         BlockRenderLayerMap.putBlock(ModBlocks.PALM_SAPLING, BlockRenderLayer.CUTOUT);
+        BlockRenderLayerMap.putBlock(ModBlocks.PALM_DOOR, BlockRenderLayer.CUTOUT);
+        BlockRenderLayerMap.putBlock(ModBlocks.PALM_TRAPDOOR, BlockRenderLayer.CUTOUT);
+        ModModelLayers.registerModelLayers();
+        EntityRendererFactories.register(ModEntityType.SEAL, SealRenderer::new);
 		ModEntityRenderers.register();
 
 		ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {

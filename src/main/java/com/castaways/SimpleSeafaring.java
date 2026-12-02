@@ -6,6 +6,8 @@ import com.castaways.entity.passive.SealEntity;
 import com.castaways.entity.passive.CrabEntity;
 import com.castaways.item.ModItems;
 import com.castaways.world.gen.ModWorldGeneration;
+import com.castaways.world.gen.type.ModFoliagePlacerType;
+import com.castaways.world.gen.type.ModTrunkPlacerType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.util.Identifier;
@@ -34,6 +36,9 @@ public class SimpleSeafaring implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(ModEntityType.SEAL, SealEntity.createSealAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntityType.CRAB, CrabEntity.createCrabAttributes());
 
+
+        ModTrunkPlacerType.initialize();
+        ModFoliagePlacerType.initialize();
 
 		ModItems.registerItemGroups();
         ModItems.registerFuels();

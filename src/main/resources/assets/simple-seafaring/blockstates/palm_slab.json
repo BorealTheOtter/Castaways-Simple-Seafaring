@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "simple-seafaring:block/palm_slab"
+    },
+    "type=double": {
+      "model": "simple-seafaring:block/palm_planks"
+    },
+    "type=top": {
+      "model": "simple-seafaring:block/palm_slab_top"
+    }
+  }
+}

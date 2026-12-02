@@ -1,13 +1,25 @@
 {
   "item.simple-seafaring.coconut": "Coconut",
+  "item.simple-seafaring.seaweed_headband": "Seaweed Headband",
+  "item.simple-seafaring.seaweed_skirt": "Seaweed Skirt",
   "item.simple-seafaring.palm_boat": "Palm Boat",
   "item.simple-seafaring.palm_chest_boat": "Palm Boat with Chest",
   "item.simple-seafaring.seal_spawn_egg": "Seal Spawn Egg",
+  "item.simple-seafaring.crab_spawn_egg": "Crab Spawn Egg",
   "block.simple-seafaring.palm_sapling": "Palm Sapling",
   "block.simple-seafaring.palm_log": "Palm Log",
   "block.simple-seafaring.palm_wood": "Palm Wood",
   "block.simple-seafaring.palm_leaves": "Palm Leaves",
   "block.simple-seafaring.palm_planks": "Palm Planks",
+  "block.simple-seafaring.palm_stairs": "Palm Stairs",
+  "block.simple-seafaring.palm_slab": "Palm Slab",
+  "block.simple-seafaring.palm_fence": "Palm Fence",
+  "block.simple-seafaring.palm_fence_gate": "Palm Fence Gate",
+  "block.simple-seafaring.palm_button": "Palm Button",
+  "block.simple-seafaring.palm_sign": "Palm Sign",
+  "block.simple-seafaring.palm_door": "Palm Door",
+  "block.simple-seafaring.palm_trapdoor": "Palm Trapdoor",
+  "block.simple-seafaring.palm_pressure_plate": "Palm Pressure Plate",
   "block.simple-seafaring.stripped_palm_log": "Stripped Palm Log",
   "block.simple-seafaring.stripped_palm_wood": "Stripped Palm Wood",
   "entity.simple-seafaring.palm_boat": "Palm Boat",
@@ -20,5 +32,8 @@
   "advancements.simple-seafaring.set_sail.title": "Set Sail",
   "advancements.simple-seafaring.set_sail.description": "Craft a Palm boat and climb aboard",
   "advancements.simple-seafaring.load_bearing.title": "Load Bearing",
-  "advancements.simple-seafaring.load_bearing.description": "Eat a Coconut"
+  "advancements.simple-seafaring.load_bearing.description": "Eat a Coconut",
+
+  "advancements.simple-seafaring.seaweed_armor.title": "Kelp Fashion",
+  "advancements.simple-seafaring.seaweed_armor.description": "Craft a seaweed headband or skirt"
 }
