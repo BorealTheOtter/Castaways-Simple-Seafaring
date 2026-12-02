@@ -47,6 +47,7 @@ public class ModItems {
                 //ITEMS
                 entries.add(ModItems.COCONUT);
                 entries.add(ModItems.SEAL_SPAWN_EGG);
+                entries.add(ModItems.CRAB_SPAWN_EGG);
                 //ENTITY
                 entries.add(ModItems.PALM_BOAT);
                 //armor
@@ -99,6 +100,12 @@ public class ModItems {
             "seal_spawn_egg",
             SpawnEggItem::new,
             new Item.Settings().spawnEgg(ModEntityType.SEAL)
+    );
+
+    public static final Item CRAB_SPAWN_EGG = register(
+            "crab_spawn_egg",
+            SpawnEggItem::new,
+            new Item.Settings().spawnEgg(ModEntityType.CRAB)
     );
 
     public static final Item PALM_BOAT = register("palm_boat", settings -> new BoatItem(ModEntityType.PALM_BOAT, settings), new Item.Settings().maxCount(1));
