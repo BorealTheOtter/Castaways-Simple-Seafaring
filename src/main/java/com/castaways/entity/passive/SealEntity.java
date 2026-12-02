@@ -1,4 +1,4 @@
-package com.castaways.entity;
+package com.castaways.entity.passive;
 
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
