@@ -3,6 +3,7 @@ package com.castaways.client.render.entity.model;
 import com.castaways.client.render.entity.state.CrabEntityRenderState;
 import net.minecraft.client.model.*;
 import net.minecraft.client.render.entity.model.EntityModel;
+import net.minecraft.util.math.MathHelper;
 
 // Made with Blockbench 5.2.4
 // Exported for Minecraft version 1.17+ for Yarn
@@ -15,6 +16,8 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 	private final ModelPart MiddleLayerCorner;
 	private final ModelPart LowerLayer;
 	private final ModelPart Eyes;
+	private final ModelPart LeftEye;
+	private final ModelPart RightEye;
 	private final ModelPart Legs;
 	private final ModelPart FrontLeft;
 	private final ModelPart FrontRight;
@@ -35,6 +38,8 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 		this.MiddleLayerCorner = this.Head.getChild("MiddleLayerCorner");
 		this.LowerLayer = this.Head.getChild("LowerLayer");
 		this.Eyes = this.Head.getChild("Eyes");
+		this.LeftEye = this.Eyes.getChild("LeftEye");
+		this.RightEye = this.Eyes.getChild("RightEye");
 		this.Legs = this.Body.getChild("Legs");
 		this.FrontLeft = this.Legs.getChild("FrontLeft");
 		this.FrontRight = this.Legs.getChild("FrontRight");
@@ -61,9 +66,9 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 		ModelPartData MiddleLayerSide = Head.addChild("MiddleLayerSide", ModelPartBuilder.create().uv(18, 24).cuboid(-5.0F, -1.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F))
 		.uv(18, 24).cuboid(4.0F, -1.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, -2.0F, 0.0F));
 
-		ModelPartData Eyes_r1 = MiddleLayerSide.addChild("Eyes_r1", ModelPartBuilder.create().uv(0, 24).cuboid(0.0F, -2.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 1.0F, -5.0F, 1.5708F, -1.5708F, -1.5708F));
+		ModelPartData cube_r2 = MiddleLayerSide.addChild("cube_r2", ModelPartBuilder.create().uv(0, 24).cuboid(0.0F, -2.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 1.0F, -5.0F, 1.5708F, -1.5708F, -1.5708F));
 
-		ModelPartData cube_r2 = MiddleLayerSide.addChild("cube_r2", ModelPartBuilder.create().uv(18, 24).cuboid(0.0F, -2.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 1.0F, 4.0F, 0.0F, -1.5708F, 0.0F));
+		ModelPartData cube_r3 = MiddleLayerSide.addChild("cube_r3", ModelPartBuilder.create().uv(18, 24).cuboid(0.0F, -2.0F, -3.0F, 1.0F, 2.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 1.0F, 4.0F, 0.0F, -1.5708F, 0.0F));
 
 		ModelPartData MiddleLayerCorner = Head.addChild("MiddleLayerCorner", ModelPartBuilder.create().uv(27, 24).cuboid(3.0F, -1.0F, 3.0F, 1.0F, 2.0F, 1.0F, new Dilation(0.0F))
 		.uv(27, 24).cuboid(-4.0F, -1.0F, 3.0F, 1.0F, 2.0F, 1.0F, new Dilation(0.0F))
@@ -72,10 +77,13 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 
 		ModelPartData LowerLayer = Head.addChild("LowerLayer", ModelPartBuilder.create().uv(4, 7).cuboid(-4.0F, -0.5F, -3.0F, 8.0F, 1.0F, 6.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, -0.5F, 0.0F));
 
-		ModelPartData cube_r3 = LowerLayer.addChild("cube_r3", ModelPartBuilder.create().uv(4, 7).cuboid(-4.0F, -1.0F, -3.0F, 8.0F, 1.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 0.5F, 0.0F, 0.0F, -1.5708F, 0.0F));
+		ModelPartData cube_r4 = LowerLayer.addChild("cube_r4", ModelPartBuilder.create().uv(4, 7).cuboid(-4.0F, -1.0F, -3.0F, 8.0F, 1.0F, 6.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 0.5F, 0.0F, 0.0F, -1.5708F, 0.0F));
 
-		ModelPartData Eyes = Head.addChild("Eyes", ModelPartBuilder.create().uv(1, 1).cuboid(-3.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F))
-		.uv(1, 1).cuboid(1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, -4.0F, -3.5F));
+		ModelPartData Eyes = Head.addChild("Eyes", ModelPartBuilder.create(), ModelTransform.origin(0.0F, -4.0F, -3.5F));
+
+		ModelPartData LeftEye = Eyes.addChild("LeftEye", ModelPartBuilder.create().uv(1, 1).cuboid(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(2.0F, 0.0F, 0.0F));
+
+		ModelPartData RightEye = Eyes.addChild("RightEye", ModelPartBuilder.create().uv(1, 1).cuboid(-1.0F, -3.0F, -0.5F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(-2.0F, 0.0F, 0.0F));
 
 		ModelPartData Legs = Body.addChild("Legs", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 1.0F, 0.0F));
 
@@ -84,7 +92,7 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 
 		ModelPartData FrontRight = Legs.addChild("FrontRight", ModelPartBuilder.create(), ModelTransform.origin(5.0F, -4.0F, 1.5F));
 
-		ModelPartData cube_r4 = FrontRight.addChild("cube_r4", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
+		ModelPartData cube_r5 = FrontRight.addChild("cube_r5", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
 		.uv(26, 18).cuboid(-2.0F, -6.0F, 0.0F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(-12.0F, 6.0F, -1.5F, 0.0F, 3.1416F, 0.0F));
 
 		ModelPartData MidLeft = Legs.addChild("MidLeft", ModelPartBuilder.create().uv(26, 18).cuboid(1.0F, 0.0F, -2.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
@@ -92,7 +100,7 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 
 		ModelPartData MidRight = Legs.addChild("MidRight", ModelPartBuilder.create(), ModelTransform.origin(-5.0F, -4.0F, -0.5F));
 
-		ModelPartData cube_r5 = MidRight.addChild("cube_r5", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
+		ModelPartData cube_r6 = MidRight.addChild("cube_r6", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
 		.uv(26, 18).cuboid(-2.0F, -6.0F, 0.0F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(-2.0F, 6.0F, 2.5F, 0.0F, 3.1416F, 0.0F));
 
 		ModelPartData BackLeft = Legs.addChild("BackLeft", ModelPartBuilder.create().uv(26, 18).cuboid(9.0F, 0.0F, 1.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
@@ -100,7 +108,7 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 
 		ModelPartData BackRight = Legs.addChild("BackRight", ModelPartBuilder.create(), ModelTransform.origin(-4.0F, -4.0F, 3.5F));
 
-		ModelPartData cube_r6 = BackRight.addChild("cube_r6", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
+		ModelPartData cube_r7 = BackRight.addChild("cube_r7", ModelPartBuilder.create().uv(19, 16).cuboid(-1.0F, -5.0F, 0.0F, 1.0F, 3.0F, 1.0F, new Dilation(0.0F))
 		.uv(26, 18).cuboid(-2.0F, -6.0F, 0.0F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(-2.0F, 6.0F, 0.5F, 0.0F, 3.1416F, 0.0F));
 
 		ModelPartData Claws = Body.addChild("Claws", ModelPartBuilder.create(), ModelTransform.origin(0.0F, -2.5F, -3.5F));
@@ -115,10 +123,10 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 
 		ModelPartData Right = Claws.addChild("Right", ModelPartBuilder.create(), ModelTransform.origin(-4.0F, 0.25F, 0.5F));
 
-		ModelPartData cube_r7 = Right.addChild("cube_r7", ModelPartBuilder.create().uv(9, 23).cuboid(-0.5F, -0.75F, 0.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
+		ModelPartData cube_r8 = Right.addChild("cube_r8", ModelPartBuilder.create().uv(9, 23).cuboid(-0.5F, -0.75F, 0.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
 		.uv(7, 20).cuboid(-2.5F, -0.75F, 1.5F, 3.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(-1.25F, -1.25F, -3.5F, 0.0F, 0.0F, -1.5708F));
 
-		ModelPartData cube_r8 = Right.addChild("cube_r8", ModelPartBuilder.create().uv(16, 23).cuboid(-2.5F, -0.75F, -1.5F, 1.0F, 1.0F, 2.0F, new Dilation(0.0F))
+		ModelPartData cube_r9 = Right.addChild("cube_r9", ModelPartBuilder.create().uv(16, 23).cuboid(-2.5F, -0.75F, -1.5F, 1.0F, 1.0F, 2.0F, new Dilation(0.0F))
 		.uv(0, 20).cuboid(1.5F, -0.75F, -1.5F, 1.0F, 1.0F, 2.0F, new Dilation(0.0F))
 		.uv(9, 27).cuboid(0.5F, -0.75F, -2.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
 		.uv(9, 27).cuboid(-1.5F, -0.75F, -2.5F, 1.0F, 1.0F, 1.0F, new Dilation(0.0F))
@@ -129,5 +137,17 @@ public class CrabEntityModel extends EntityModel<CrabEntityRenderState> {
 	@Override
 	public void setAngles(CrabEntityRenderState state) {
 		super.setAngles(state);
+
+		float baseYaw = state.relativeHeadYaw * MathHelper.RADIANS_PER_DEGREE;
+		float basePitch = state.pitch * MathHelper.RADIANS_PER_DEGREE;
+
+		float leftWiggle = MathHelper.sin(state.age * 0.08f) * 0.04f;
+		float rightWiggle = MathHelper.cos(state.age * 0.08f) * 0.04f;
+
+		this.LeftEye.yaw = baseYaw + leftWiggle;
+		this.LeftEye.pitch = basePitch;
+
+		this.RightEye.yaw = baseYaw + rightWiggle;
+		this.RightEye.pitch = basePitch;
 	}
 }
