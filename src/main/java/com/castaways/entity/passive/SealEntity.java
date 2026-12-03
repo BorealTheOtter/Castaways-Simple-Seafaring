@@ -1,9 +1,12 @@
 package com.castaways.entity.passive;
 
+import com.castaways.entity.ModEntityType;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.MovementType;
+import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.control.AquaticMoveControl;
+import net.minecraft.entity.ai.goal.AnimalMateGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
 import net.minecraft.entity.ai.goal.SwimAroundGoal;
 import net.minecraft.entity.ai.goal.WanderAroundGoal;
@@ -15,6 +18,7 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
@@ -34,14 +38,15 @@ public class SealEntity extends AnimalEntity {
 
     @Override
     public boolean isBreedingItem(ItemStack stack) {
-        return false;
+        return stack.isOf(Items.KELP);
     }
 
     public static DefaultAttributeContainer.Builder createSealAttributes() {
         return WaterCreatureEntity.createMobAttributes()
                 .add(EntityAttributes.MAX_HEALTH, 20.0)
                 .add(EntityAttributes.MOVEMENT_SPEED, 0.3)
-                .add(EntityAttributes.OXYGEN_BONUS);
+                .add(EntityAttributes.OXYGEN_BONUS)
+                .add(EntityAttributes.SCALE, 2.5D);
     }
 
     @Override
@@ -49,11 +54,12 @@ public class SealEntity extends AnimalEntity {
         this.goalSelector.add(1, new SwimAroundGoal(this, 1.0, 10));
         this.goalSelector.add(2, new WanderAroundGoal(this, 1.0));
         this.goalSelector.add(3, new LookAroundGoal(this));
+        this.goalSelector.add(2, new AnimalMateGoal(this, 1.0));
     }
 
     @Override
-    public @Nullable PassiveEntity createChild(ServerWorld world, PassiveEntity entity) {
-        return null;
+    public @Nullable PassiveEntity createChild(ServerWorld world, PassiveEntity otherParent) {
+        return ModEntityType.SEAL.create(world, SpawnReason.BREEDING);
     }
 
     @Override

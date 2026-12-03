@@ -34,6 +34,7 @@ public class CrabEntity extends AnimalEntity {
     private boolean hasRetaliated = false;
     private boolean wasMoving = false;
     private float lastMoveYaw = 0.0f;
+    private float idleBodyYaw = 0.0f;
 
     public CrabEntity(EntityType<? extends AnimalEntity> entityType, World world) {
         super(entityType, world);
@@ -44,10 +45,10 @@ public class CrabEntity extends AnimalEntity {
 
     public static DefaultAttributeContainer.Builder createCrabAttributes(){
         return AnimalEntity.createAnimalAttributes()
-                .add(EntityAttributes.MAX_HEALTH, 8.0)
-                .add(EntityAttributes.MOVEMENT_SPEED, 0.25)
+                .add(EntityAttributes.MAX_HEALTH, 6.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 25.0)
                 .add(EntityAttributes.ATTACK_DAMAGE, 2.0)
-                .add(EntityAttributes.STEP_HEIGHT, 1.0)
+                .add(EntityAttributes.STEP_HEIGHT, 1.5)
                 .add(EntityAttributes.WATER_MOVEMENT_EFFICIENCY, 0.6);
     }
 
@@ -142,8 +143,9 @@ public class CrabEntity extends AnimalEntity {
                 this.setScuttleRight(!this.isScuttleRight());
             }
             this.lastMoveYaw = this.bodyYaw;
-
-            this.headYaw = this.bodyYaw;
+            this.idleBodyYaw = this.bodyYaw;
+        }else{
+            this.bodyYaw = this.idleBodyYaw;
         }
         this.wasMoving = moving;
     }
