@@ -11,7 +11,7 @@
       "argument2": {
         "type": "minecraft:noise",
         "noise": "minecraft:ridge",
-        "xz_scale": 0.18,
+        "xz_scale": 0.1,
         "y_scale": 0.0
       }
     }

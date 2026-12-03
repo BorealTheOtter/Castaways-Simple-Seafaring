@@ -40,9 +40,11 @@
                   "if_true": {
                     "type": "minecraft:not",
                     "invert": {
-                      "type": "minecraft:water",
-                      "offset": -2,
-                      "surface_depth_multiplier": 0,
+                      "type": "minecraft:y_above",
+                      "anchor": {
+                        "absolute": 66
+                      },
+                      "surface_depth_multiplier": 1,
                       "add_stone_depth": false
                     }
                   },
