@@ -1,8 +1,11 @@
 package com.castaways.world.gen.foliage;
 
+import com.castaways.blocks.ModBlocks;
+import com.castaways.world.gen.tree_decoration.CoconutTreeDecorator;
 import com.castaways.world.gen.type.ModFoliagePlacerType;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.block.Blocks;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -66,15 +69,22 @@ public class PalmFoliagePlacer extends FoliagePlacer {
 
             for (int j = 0; j < 5; j++) {
                 mutable.move(getRandomDirection(random, randomH, randomV));
+                if(world.testBlockState(mutable, state -> !state.isOf(Blocks.AIR)) && world.testBlockState(mutable, state -> !state.isOf(ModBlocks.PALM_LEAVES))) {
+                        break;
+                }
                 blockPosList.add(mutable.mutableCopy());
                 randomV -= 15;
             }
-
             randomH += 45;
         }
 
         for(BlockPos blockPosFinal : blockPosList){
             generateSquare(world, placer, random, config, blockPosFinal, 0, 0, false);
+        }
+
+        boolean placeCoconuts = (random.nextInt(100) <= 30);
+        if(placeCoconuts){
+            CoconutTreeDecorator.placeCoconuts(world, placer, random, blockPos.down());
         }
     }
 

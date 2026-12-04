@@ -1,6 +1,9 @@
 package com.castaways.entity.passive;
 
+import com.castaways.SimpleSeafaring;
 import com.castaways.entity.ModEntityType;
+import com.castaways.sounds.ModSounds;
+import com.castaways.world.tree.ModSaplingGenerators;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MovementType;
@@ -23,10 +26,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.util.math.MathHelper;
 import org.jspecify.annotations.Nullable;
+
+import java.util.logging.Logger;
 
 public class CrabEntity extends AnimalEntity {
     private static final TrackedData<Boolean> SCUTTLE_RIGHT = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
@@ -34,6 +40,7 @@ public class CrabEntity extends AnimalEntity {
     private boolean hasRetaliated = false;
     private boolean wasMoving = false;
     private float lastMoveYaw = 0.0f;
+    private float idleBodyYaw = 0.0f;
 
     public CrabEntity(EntityType<? extends AnimalEntity> entityType, World world) {
         super(entityType, world);
@@ -44,10 +51,10 @@ public class CrabEntity extends AnimalEntity {
 
     public static DefaultAttributeContainer.Builder createCrabAttributes(){
         return AnimalEntity.createAnimalAttributes()
-                .add(EntityAttributes.MAX_HEALTH, 8.0)
-                .add(EntityAttributes.MOVEMENT_SPEED, 0.25)
+                .add(EntityAttributes.MAX_HEALTH, 6.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 25.0)
                 .add(EntityAttributes.ATTACK_DAMAGE, 2.0)
-                .add(EntityAttributes.STEP_HEIGHT, 1.0)
+                .add(EntityAttributes.STEP_HEIGHT, 1.5)
                 .add(EntityAttributes.WATER_MOVEMENT_EFFICIENCY, 0.6);
     }
 
@@ -142,8 +149,9 @@ public class CrabEntity extends AnimalEntity {
                 this.setScuttleRight(!this.isScuttleRight());
             }
             this.lastMoveYaw = this.bodyYaw;
-
-            this.headYaw = this.bodyYaw;
+            this.idleBodyYaw = this.bodyYaw;
+        }else{
+            this.bodyYaw = this.idleBodyYaw;
         }
         this.wasMoving = moving;
     }
@@ -195,5 +203,20 @@ public class CrabEntity extends AnimalEntity {
         public void tick() {
             this.active = false;
         }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound(){
+        return ModSounds.CRAB_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source){
+        return ModSounds.CRAB_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound(){
+        return ModSounds.CRAB_DEATH;
     }
 }

@@ -1,7 +1,7 @@
 package com.castaways.client.render.entity;
 
 import com.castaways.SimpleSeafaring;
-import com.castaways.client.render.entity.model.SealEntityModel;
+import com.castaways.client.render.entity.model.Seal;
 import com.castaways.client.render.entity.model.CrabEntityModel;
 import com.castaways.entity.ModEntityType;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -33,7 +33,7 @@ public class ModEntityRenderers {
     public static void register(){
         EntityModelLayerRegistry.registerModelLayer(CRAB_LAYER, CrabEntityModel::getTexturedModelData);
         EntityRendererFactories.register(ModEntityType.CRAB, CrabEntityRenderer::new);
-        EntityModelLayerRegistry.registerModelLayer(SEAL_LAYER, SealEntityModel::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(SEAL_LAYER, Seal::getTexturedModelData);
         EntityRendererFactories.register(ModEntityType.SEAL, SealEntityRenderer::new);
 
     }

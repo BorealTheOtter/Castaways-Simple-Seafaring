@@ -9,8 +9,29 @@
     },
     "argument2": {
       "type": "minecraft:mul",
-      "argument1": 0.45,
-      "argument2": "simple-seafaring:island_chain_mask"
+      "argument1": 0.32,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": "simple-seafaring:island_chain_mask",
+          "argument2": "simple-seafaring:archipelago_climate_mask"
+        },
+        "argument2": {
+          "type": "minecraft:clamp",
+          "min": 0.0,
+          "max": 1.0,
+          "input": {
+            "type": "minecraft:mul",
+            "argument1": -10.0,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": 0.3,
+              "argument2": "minecraft:overworld/continents"
+            }
+          }
+        }
+      }
     }
   }
 }
