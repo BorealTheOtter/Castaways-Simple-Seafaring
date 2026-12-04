@@ -1,13 +1,25 @@
 {
-  "feature": "simple-seafaring:fallen_palm_tree",
+  "feature": "simple-seafaring:palm",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 15
-    },
-    {
       "type": "minecraft:count",
-      "count": 1
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 0,
+            "weight": 1
+          },
+          {
+            "data": 1,
+            "weight": 7
+          },
+          {
+            "data": 2,
+            "weight": 2
+          }
+        ]
+      }
     },
     {
       "type": "minecraft:in_square"
