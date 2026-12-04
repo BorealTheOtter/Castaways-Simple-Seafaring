@@ -153,6 +153,7 @@
     ],
     [
       "simple-seafaring:palm_placed",
+      "simple-seafaring:fallen_palm_tree",
       "minecraft:glow_lichen",
       "minecraft:flower_default",
       "minecraft:patch_firefly_bush_near_water",
