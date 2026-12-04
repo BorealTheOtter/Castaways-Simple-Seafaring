@@ -23,7 +23,7 @@ ModPlacedFeatures {
         register(
                 context,
                 PALM_PLACED_KEY,
-                palmConfigured, // <-- THIS binds your specific palm config!
+                palmConfigured,
                 VegetationPlacedFeatures.treeModifiersWithWouldSurvive(
                         PlacedFeatures.createCountExtraModifier(2, 0.1f, 1),
                         ModBlocks.PALM_SAPLING
