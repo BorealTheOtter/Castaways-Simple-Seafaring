@@ -9,10 +9,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.gen.feature.*;
-import net.minecraft.world.gen.placementmodifier.BiomePlacementModifier;
-import net.minecraft.world.gen.placementmodifier.CountPlacementModifier;
-import net.minecraft.world.gen.placementmodifier.PlacementModifier;
-import net.minecraft.world.gen.placementmodifier.SquarePlacementModifier;
+import net.minecraft.world.gen.placementmodifier.*;
 
 import java.util.List;
 
@@ -44,10 +41,13 @@ ModPlacedFeatures {
                 new PlacedFeature(
                         fallenPalmTree,
                         List.of(
+                                RarityFilterPlacementModifier.of(15),
                                 CountPlacementModifier.of(1),
                                 SquarePlacementModifier.of(),
-                                PlacedFeatures.WORLD_SURFACE_WG_HEIGHTMAP,
-                                BiomePlacementModifier.of()
+                                SurfaceWaterDepthFilterPlacementModifier.of(0),
+                                PlacedFeatures.OCEAN_FLOOR_HEIGHTMAP,
+                                BiomePlacementModifier.of(),
+                                PlacedFeatures.wouldSurvive(ModBlocks.PALM_SAPLING)
                         )
                 )
         );

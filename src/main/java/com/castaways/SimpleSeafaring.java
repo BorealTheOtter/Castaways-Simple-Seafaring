@@ -41,12 +41,6 @@ public class SimpleSeafaring implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(ModEntityType.SEAL, SealEntity.createSealAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntityType.CRAB, CrabEntity.createCrabAttributes());
 
-        BiomeModifications.addFeature(
-                BiomeSelectors.tag(BiomeTags.IS_BEACH),
-                GenerationStep.Feature.VEGETAL_DECORATION,
-                ModPlacedFeatures.FALLEN_PALM_TREE_PLACED
-        );
-
         ModTrunkPlacerType.initialize();
         ModFoliagePlacerType.initialize();
 
