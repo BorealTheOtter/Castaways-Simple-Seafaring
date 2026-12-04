@@ -221,14 +221,14 @@ public class Seal extends EntityModel<Seal.RenderState>  {
         float[] rotation = sampleKeyframes(time, rotationKeys);
 
         part.setOrigin(
-                baseX + position[0],
+                baseX - position[0],
                 baseY - position[1],
                 baseZ + position[2]
         );
 
         part.pitch = radians(-rotation[0]);
         part.yaw = radians(-rotation[1]);
-        part.roll = radians(-rotation[2]);
+        part.roll = radians(rotation[2]);
     }
 
     // Linear interpolation between the original Blockbench keyframes.
