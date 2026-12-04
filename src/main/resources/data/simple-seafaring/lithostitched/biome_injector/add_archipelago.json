@@ -1,19 +1,17 @@
 {
-  "type": "lithostitched:add_points",
+  "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
   "priority": 1000,
-  "points": [
-    {
-      "biome": "simple-seafaring:archipelago",
-      "parameters": {
-        "temperature": [0.2, 1.0],
-        "humidity": [-0.5, 0.8],
-        "continentalness": [-1.05, -0.45],
-        "erosion": [-1.0, 1.0],
-        "weirdness": [-1.0, 1.0],
-        "depth": 0.0,
-        "offset": 0.0
-      }
-    }
-  ]
+  "targets": [
+    "minecraft:deep_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean"
+  ],
+  "replacement": "simple-seafaring:archipelago",
+  "parameters": {
+    "temperature": [0.1, 0.9],
+    "humidity": [-0.4, 0.7],
+    "continentalness": [-1.05, -0.3]
+  }
 }
