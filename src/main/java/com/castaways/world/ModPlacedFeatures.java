@@ -44,10 +44,13 @@ ModPlacedFeatures {
                 new PlacedFeature(
                         fallenPalmTree,
                         List.of(
+                                RarityFilterPlacementModifier.of(15),
                                 CountPlacementModifier.of(1),
                                 SquarePlacementModifier.of(),
-                                PlacedFeatures.WORLD_SURFACE_WG_HEIGHTMAP,
-                                BiomePlacementModifier.of()
+                                SurfaceWaterDepthFilterPlacementModifier.of(0),
+                                PlacedFeatures.OCEAN_FLOOR_HEIGHTMAP,
+                                BiomePlacementModifier.of(),
+                                PlacedFeatures.wouldSurvive(ModBlocks.PALM_SAPLING)
                         )
                 )
         );

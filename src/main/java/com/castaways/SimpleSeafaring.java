@@ -5,6 +5,7 @@ import com.castaways.entity.ModEntityType;
 import com.castaways.entity.passive.SealEntity;
 import com.castaways.entity.passive.CrabEntity;
 import com.castaways.item.ModItems;
+import com.castaways.sounds.ModSounds;
 import com.castaways.world.ModPlacedFeatures;
 import com.castaways.world.gen.ModWorldGeneration;
 import com.castaways.world.gen.type.ModFoliagePlacerType;
@@ -43,6 +44,8 @@ public class SimpleSeafaring implements ModInitializer {
 
         ModTrunkPlacerType.initialize();
         ModFoliagePlacerType.initialize();
+
+        ModSounds.initialize();
 
 		ModItems.registerItemGroups();
         ModItems.registerFuels();

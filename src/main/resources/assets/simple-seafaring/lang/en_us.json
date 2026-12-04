@@ -35,5 +35,9 @@
   "advancements.simple-seafaring.load_bearing.description": "Eat a Coconut",
 
   "advancements.simple-seafaring.seaweed_armor.title": "Kelp Fashion",
-  "advancements.simple-seafaring.seaweed_armor.description": "Craft a seaweed headband or skirt"
+  "advancements.simple-seafaring.seaweed_armor.description": "Craft a seaweed headband or skirt",
+
+  "subtitles.simple-seafaring.crab_ambient": "Crab chirps",
+  "subtitles.simple-seafaring.crab_hurt": "Crab hurts",
+  "subtitles.simple-seafaring.crab_death": "Crab dies"
 }

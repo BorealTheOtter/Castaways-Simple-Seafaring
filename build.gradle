@@ -98,3 +98,10 @@ fabricApi {
         client = true
     }
 }
+
+tasks.named("processResources") {
+    doFirst {
+        println "RESOURCE SOURCE DIRECTORIES:"
+        source.files.each { println it }
+    }
+}

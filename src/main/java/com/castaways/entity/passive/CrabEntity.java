@@ -1,6 +1,9 @@
 package com.castaways.entity.passive;
 
+import com.castaways.SimpleSeafaring;
 import com.castaways.entity.ModEntityType;
+import com.castaways.sounds.ModSounds;
+import com.castaways.world.tree.ModSaplingGenerators;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MovementType;
@@ -23,10 +26,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.util.math.MathHelper;
 import org.jspecify.annotations.Nullable;
+
+import java.util.logging.Logger;
 
 public class CrabEntity extends AnimalEntity {
     private static final TrackedData<Boolean> SCUTTLE_RIGHT = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
@@ -197,5 +203,20 @@ public class CrabEntity extends AnimalEntity {
         public void tick() {
             this.active = false;
         }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound(){
+        return ModSounds.CRAB_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source){
+        return ModSounds.CRAB_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound(){
+        return ModSounds.CRAB_DEATH;
     }
 }
