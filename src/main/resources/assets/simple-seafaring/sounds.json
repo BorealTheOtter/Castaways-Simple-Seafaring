@@ -1,0 +1,20 @@
+{
+  "crab_ambient": {
+    "subtitle": "subtitles.simple-seafaring.crab_ambient",
+    "sounds": [
+      "simple-seafaring:mobs/crab/ambient/crab_ambient_krebs"
+    ]
+  },
+  "crab_hurt": {
+    "subtitle": "subtitles.simple-seafaring.crab_hurt",
+    "sounds": [
+      "simple-seafaring:mobs/crab/hurt/crab_hurt_krebs"
+    ]
+  },
+  "crab_death": {
+    "subtitle": "subtitles.simple-seafaring.crab_death",
+    "sounds": [
+      "simple-seafaring:mobs/crab/death/crab_death_krebs"
+    ]
+  }
+}
