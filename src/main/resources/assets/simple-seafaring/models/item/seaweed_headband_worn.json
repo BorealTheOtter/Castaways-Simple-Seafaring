@@ -2,9 +2,9 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "seaweed_headband",
-		"1": "seaweed_knot",
-		"particle": "seaweed_headband"
+		"0": "simple-seafaring:item/seaweed_headband_worn",
+		"1": "simple-seafaring:item/seaweed_knot",
+		"particle": "simple-seafaring:item/seaweed_headband_worn"
 	},
 	"elements": [
 		{
