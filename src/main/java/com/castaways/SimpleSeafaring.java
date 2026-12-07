@@ -14,9 +14,11 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.SpawnLocationTypes;
+import net.minecraft.entity.SpawnRestriction;
 import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.util.Identifier;
-
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.gen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,6 +51,20 @@ public class SimpleSeafaring implements ModInitializer {
 
 		ModItems.registerItemGroups();
         ModItems.registerFuels();
+
+		SpawnRestriction.register(
+				ModEntityType.CRAB,
+				SpawnLocationTypes.ON_GROUND,
+				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				CrabEntity::canSpawn
+		);
+
+		SpawnRestriction.register(
+				ModEntityType.SEAL,
+				SpawnLocationTypes.IN_WATER,
+				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				SealEntity::canSealSpawn
+		);
 
         ModWorldGeneration.generateModWorldGen();
 	}
