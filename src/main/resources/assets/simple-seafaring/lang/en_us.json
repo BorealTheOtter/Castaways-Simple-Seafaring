@@ -39,5 +39,9 @@
 
   "subtitles.simple-seafaring.crab_ambient": "Crab chirps",
   "subtitles.simple-seafaring.crab_hurt": "Crab hurts",
-  "subtitles.simple-seafaring.crab_death": "Crab dies"
+  "subtitles.simple-seafaring.crab_death": "Crab dies",
+
+  "subtitles.simple-seafaring.seal_ambient": "Seal snorts",
+  "subtitles.simple-seafaring.seal_hurt": "Seal hurts",
+  "subtitles.simple-seafaring.seal_death": "Seal dies"
 }
