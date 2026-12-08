@@ -54,6 +54,10 @@
       {
         "name": "simple-seafaring:mobs/seal/ambient/seal_ambient_1",
         "weight": 30
+      },
+      {
+        "name": "simple-seafaring:mobs/seal/ambient/seal_ambient_2",
+        "weight": 30
       }
     ]
   },
