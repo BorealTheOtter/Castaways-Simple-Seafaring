@@ -2,19 +2,85 @@
   "crab_ambient": {
     "subtitle": "subtitles.simple-seafaring.crab_ambient",
     "sounds": [
-      "simple-seafaring:mobs/crab/ambient/crab_ambient_krebs"
+      {"name": "simple-seafaring:mobs/crab/ambient/crab_ambient_krebs",
+        "weight": 1
+      },
+      {"name": "simple-seafaring:mobs/crab/ambient/crab_ambient_1",
+        "weight": 20
+      },
+      {"name": "simple-seafaring:mobs/crab/ambient/crab_ambient_2",
+        "weight": 20
+      }
     ]
   },
   "crab_hurt": {
     "subtitle": "subtitles.simple-seafaring.crab_hurt",
     "sounds": [
-      "simple-seafaring:mobs/crab/hurt/crab_hurt_krebs"
+      {"name":"simple-seafaring:mobs/crab/hurt/crab_hurt_krebs",
+        "weight" : 1
+      },
+      {"name":"simple-seafaring:mobs/crab/hurt/crab_hurt_1",
+        "weight" : 20
+      },
+      {"name":"simple-seafaring:mobs/crab/hurt/crab_hurt_2",
+        "weight" : 20
+      },
+      {"name":"simple-seafaring:mobs/crab/hurt/crab_hurt_3",
+        "weight" : 20
+      }
     ]
   },
   "crab_death": {
     "subtitle": "subtitles.simple-seafaring.crab_death",
     "sounds": [
-      "simple-seafaring:mobs/crab/death/crab_death_krebs"
+      {"name":"simple-seafaring:mobs/crab/death/crab_death_krebs",
+      "weight": 1
+      },
+      {"name":"simple-seafaring:mobs/crab/death/crab_death_1",
+        "weight": 40
+      }
+    ]
+  },
+
+
+
+  "seal_ambient": {
+    "subtitle": "subtitles.simple-seafaring.seal_ambient",
+    "sounds": [
+      {
+        "name": "simple-seafaring:mobs/seal/ambient/seal_ambient_atlas",
+      "weight": 1
+      },
+      {
+        "name": "simple-seafaring:mobs/seal/ambient/seal_ambient_1",
+        "weight": 30
+      }
+    ]
+  },
+  "seal_hurt": {
+    "subtitle": "subtitles.simple-seafaring.seal_hurt",
+    "sounds": [
+      {
+        "name": "simple-seafaring:mobs/seal/hurt/seal_hurt_atlas",
+        "weight": 1
+      },
+      {
+        "name": "simple-seafaring:mobs/seal/hurt/seal_hurt_1",
+        "weight": 30
+      }
+    ]
+  },
+  "seal_death": {
+    "subtitle": "subtitles.simple-seafaring.seal_death",
+    "sounds": [
+      {
+        "name": "simple-seafaring:mobs/seal/death/seal_death_atlas",
+        "weight": 1
+      },
+      {
+        "name": "simple-seafaring:mobs/seal/death/seal_death_1",
+        "weight": 30
+      }
     ]
   }
 }
