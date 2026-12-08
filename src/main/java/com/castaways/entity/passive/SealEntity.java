@@ -26,7 +26,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import org.jspecify.annotations.Nullable;
 
@@ -118,5 +120,20 @@ public class SealEntity extends AnimalEntity {
     @Override
     protected SoundEvent getDeathSound(){
         return ModSounds.SEAL_DEATH;
+    }
+
+    @Override
+    public boolean canSpawn(WorldView world) {
+        return world.doesNotIntersectEntities(this);
+    }
+
+    public static boolean canSealSpawn(EntityType<SealEntity> type, WorldAccess world, SpawnReason reason,
+                                       BlockPos pos, Random random) {
+        int seaLevel = world.getSeaLevel();
+        int minDepth = seaLevel - 13;
+        return pos.getY() >= minDepth
+                && pos.getY() <= seaLevel
+                && world.getFluidState(pos.down()).isIn(FluidTags.WATER)
+                && world.getBlockState(pos.up()).isOf(Blocks.WATER);
     }
 }
