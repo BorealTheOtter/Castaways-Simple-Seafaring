@@ -11,7 +11,10 @@ import com.castaways.world.gen.type.ModFoliagePlacerType;
 import com.castaways.world.gen.type.ModTrunkPlacerType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.SpawnLocationTypes;
+import net.minecraft.entity.SpawnRestriction;
 import net.minecraft.util.Identifier;
+import net.minecraft.world.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -44,6 +47,20 @@ public class SimpleSeafaring implements ModInitializer {
         ModItems.registerFuels();
 
         ModWorldGeneration.generateModWorldGen();
+
+		SpawnRestriction.register(
+				ModEntityType.SEAL,
+				SpawnLocationTypes.IN_WATER,
+				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				SealEntity::canSealSpawn
+		);
+		
+		SpawnRestriction.register(
+				ModEntityType.CRAB,
+				SpawnLocationTypes.ON_GROUND,
+				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+				CrabEntity::canSpawn
+		);
 	}
 
 	public static Identifier id(String path) {

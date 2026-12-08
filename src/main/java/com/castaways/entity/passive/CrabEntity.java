@@ -2,6 +2,7 @@ package com.castaways.entity.passive;
 
 import com.castaways.entity.ModEntityType;
 import com.castaways.sounds.ModSounds;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.control.JumpControl;
 import net.minecraft.entity.ai.goal.*;
@@ -20,11 +21,15 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.WorldAccess;
 import org.jspecify.annotations.Nullable;
 
 public class CrabEntity extends AnimalEntity {
@@ -231,6 +236,13 @@ public class CrabEntity extends AnimalEntity {
                 }
             }
         }
+    }
+
+    public static boolean canSpawn(EntityType<CrabEntity> type, WorldAccess world, SpawnReason reason,
+                                   BlockPos pos, Random random) {
+        BlockState below = world.getBlockState(pos.down());
+        return (below.isIn(BlockTags.SAND) || below.isIn(BlockTags.ANIMALS_SPAWNABLE_ON))
+                && isLightLevelValidForNaturalSpawn(world, pos);
     }
 
     @Override

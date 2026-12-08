@@ -25,6 +25,12 @@
         "weight": 40,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "simple-seafaring:crab",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],
@@ -89,9 +95,15 @@
       },
       {
         "type": "minecraft:squid",
-        "weight": 10,
+        "weight": 4,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "simple-seafaring:seal",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
       }
     ]
   },
