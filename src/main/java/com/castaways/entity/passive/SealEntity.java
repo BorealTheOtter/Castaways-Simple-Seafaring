@@ -1,6 +1,7 @@
 package com.castaways.entity.passive;
 
 import com.castaways.entity.ModEntityType;
+import com.castaways.sounds.ModSounds;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.MovementType;
@@ -12,6 +13,7 @@ import net.minecraft.entity.ai.goal.SwimAroundGoal;
 import net.minecraft.entity.ai.goal.WanderAroundGoal;
 import net.minecraft.entity.ai.pathing.AmphibiousSwimNavigation;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.WaterCreatureEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -21,11 +23,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import org.jspecify.annotations.Nullable;
 
@@ -105,17 +106,17 @@ public class SealEntity extends AnimalEntity {
     }
 
     @Override
-    public boolean canSpawn(WorldView world) {
-        return world.doesNotIntersectEntities(this);
+    protected SoundEvent getAmbientSound(){
+        return ModSounds.SEAL_AMBIENT;
     }
 
-    public static boolean canSealSpawn(EntityType<SealEntity> type, WorldAccess world, SpawnReason reason,
-                                       BlockPos pos, Random random) {
-        int seaLevel = world.getSeaLevel();
-        int minDepth = seaLevel - 13;
-        return pos.getY() >= minDepth
-                && pos.getY() <= seaLevel
-                && world.getFluidState(pos.down()).isIn(FluidTags.WATER)
-                && world.getBlockState(pos.up()).isOf(Blocks.WATER);
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source){
+        return ModSounds.SEAL_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound(){
+        return ModSounds.SEAL_DEATH;
     }
 }
