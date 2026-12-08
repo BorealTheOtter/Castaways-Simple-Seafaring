@@ -1,13 +1,8 @@
 package com.castaways.entity.passive;
 
-import com.castaways.SimpleSeafaring;
 import com.castaways.entity.ModEntityType;
 import com.castaways.sounds.ModSounds;
-import com.castaways.world.tree.ModSaplingGenerators;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.MovementType;
-import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.*;
 import net.minecraft.entity.ai.control.JumpControl;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.ai.pathing.PathNodeType;
@@ -32,15 +27,17 @@ import net.minecraft.world.World;
 import net.minecraft.util.math.MathHelper;
 import org.jspecify.annotations.Nullable;
 
-import java.util.logging.Logger;
-
 public class CrabEntity extends AnimalEntity {
     private static final TrackedData<Boolean> SCUTTLE_RIGHT = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<Boolean> IS_MOVING = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private boolean hasRetaliated = false;
     private boolean wasMoving = false;
+    private int attackAnimTicks = 0;
     private float lastMoveYaw = 0.0f;
     private float idleBodyYaw = 0.0f;
+    public final AnimationState idleAnimationState = new AnimationState();
+    public final AnimationState walkAnimationState = new AnimationState();
+    public final AnimationState attackAnimationState = new AnimationState();
 
     public CrabEntity(EntityType<? extends AnimalEntity> entityType, World world) {
         super(entityType, world);
@@ -52,7 +49,7 @@ public class CrabEntity extends AnimalEntity {
     public static DefaultAttributeContainer.Builder createCrabAttributes(){
         return AnimalEntity.createAnimalAttributes()
                 .add(EntityAttributes.MAX_HEALTH, 6.0)
-                .add(EntityAttributes.MOVEMENT_SPEED, 25.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.25)
                 .add(EntityAttributes.ATTACK_DAMAGE, 2.0)
                 .add(EntityAttributes.STEP_HEIGHT, 1.5)
                 .add(EntityAttributes.WATER_MOVEMENT_EFFICIENCY, 0.6);
@@ -137,20 +134,24 @@ public class CrabEntity extends AnimalEntity {
         super.mobTick(world);
 
         double horizontalSpeedSq = this.getVelocity().horizontalLengthSquared();
-        boolean moving = horizontalSpeedSq > 0.0004 || !this.navigation.isIdle();
+        boolean moving = this.attackAnimTicks <= 0
+                && (horizontalSpeedSq > 0.0004 || !this.navigation.isIdle());
         this.dataTracker.set(IS_MOVING, moving);
 
-        if (moving && !this.wasMoving){
-           this.setScuttleRight(this.random.nextBoolean());
-           this.lastMoveYaw = this.bodyYaw;
-        } else if (moving){
+        if (this.attackAnimTicks > 0) {
+            // Keep the crab facing its target while the pinch animation plays
+            this.idleBodyYaw = this.bodyYaw;
+        } else if (moving && !this.wasMoving) {
+            this.setScuttleRight(this.random.nextBoolean());
+            this.lastMoveYaw = this.bodyYaw;
+        } else if (moving) {
             float yawDelta = Math.abs(MathHelper.wrapDegrees(this.bodyYaw - this.lastMoveYaw));
-            if (yawDelta > 120.0f){
+            if (yawDelta > 120.0f) {
                 this.setScuttleRight(!this.isScuttleRight());
             }
             this.lastMoveYaw = this.bodyYaw;
             this.idleBodyYaw = this.bodyYaw;
-        }else{
+        } else {
             this.bodyYaw = this.idleBodyYaw;
         }
         this.wasMoving = moving;
@@ -188,8 +189,10 @@ public class CrabEntity extends AnimalEntity {
             super.attack(target);
 
             if (this.crab.getLastAttackTime() != previousAttackTime){
-               this.crab.hasRetaliated = true;
-               this.crab.setTarget(null);
+                this.crab.attackAnimTicks = 15;
+                this.crab.getEntityWorld().sendEntityStatus(this.crab, EntityStatuses.PLAY_ATTACK_SOUND);
+                this.crab.hasRetaliated = true;
+                this.crab.setTarget(null);
             }
         }
     }
@@ -202,6 +205,41 @@ public class CrabEntity extends AnimalEntity {
         @Override
         public void tick() {
             this.active = false;
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        if (this.attackAnimTicks > 0) {
+            this.attackAnimTicks--;
+        }
+
+        if (this.getEntityWorld().isClient()) {
+            if (this.attackAnimTicks > 0) {
+                this.idleAnimationState.stop();
+                this.walkAnimationState.stop();
+            } else {
+                this.attackAnimationState.stop();
+                if (this.isMoving()) {
+                    this.idleAnimationState.stop();
+                    this.walkAnimationState.startIfNotRunning(this.age);
+                } else {
+                    this.walkAnimationState.stop();
+                    this.idleAnimationState.startIfNotRunning(this.age);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void handleStatus(byte status) {
+        if (status == EntityStatuses.PLAY_ATTACK_SOUND) {
+            this.attackAnimTicks = 15; // Matches 0.75s ATTACKING duration
+            this.attackAnimationState.start(this.age);
+        } else {
+            super.handleStatus(status);
         }
     }
 

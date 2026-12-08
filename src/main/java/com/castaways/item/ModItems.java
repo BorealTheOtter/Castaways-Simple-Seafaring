@@ -4,7 +4,10 @@ import com.castaways.armor.ModArmorMaterials;
 import com.castaways.entity.ModEntityType;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.registry.FuelRegistryEvents;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.EquippableComponent;
 import net.minecraft.component.type.FoodComponent;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.*;
 import net.minecraft.item.equipment.EquipmentType;
 import net.minecraft.registry.Registries;
@@ -46,6 +49,8 @@ public class ModItems {
                 entries.add(ModBlocks.PALM_TRAPDOOR);
                 //ITEMS
                 entries.add(ModItems.COCONUT);
+                entries.add(ModItems.CRAB_LEG);
+                entries.add(ModItems.COOKED_CRAB_LEG);
                 entries.add(ModItems.SEAL_SPAWN_EGG);
                 entries.add(ModItems.CRAB_SPAWN_EGG);
                 //ENTITY
@@ -94,7 +99,26 @@ public class ModItems {
                     .nutrition(4)
                     .saturationModifier(2.5f)
                     .build()
-            ));
+            )
+    );
+
+    public static final Item CRAB_LEG = register("crab_leg",
+            Item::new,
+            new Item.Settings().food(new FoodComponent.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.6F)
+                    .build()
+            )
+    );
+
+    public static final Item COOKED_CRAB_LEG = register("cooked_crab_leg",
+            Item::new,
+            new Item.Settings().food(new FoodComponent.Builder()
+                    .nutrition(6)
+                    .saturationModifier(1.0F)
+                    .build()
+            )
+    );
 
     public static final Item SEAL_SPAWN_EGG = register(
             "seal_spawn_egg",
@@ -111,10 +135,12 @@ public class ModItems {
     public static final Item PALM_BOAT = register("palm_boat", settings -> new BoatItem(ModEntityType.PALM_BOAT, settings), new Item.Settings().maxCount(1));
 
     public static final Item SEAWEED_HEADBAND = register("seaweed_headband",
-            Item::new, new Item.Settings().armor(ModArmorMaterials.SEAWEED, EquipmentType.HELMET));
+            Item::new, new Item.Settings()
+                    .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.HEAD).build()));
 
     public static final Item SEAWEED_SKIRT = register("seaweed_skirt",
             Item::new, new Item.Settings().armor(ModArmorMaterials.SEAWEED, EquipmentType.LEGGINGS));
+    
     public static final Item PALM_CHEST_BOAT = register("palm_chest_boat", settings -> new BoatItem(ModEntityType.PALM_CHEST_BOAT, settings), new Item.Settings().maxCount(1));
 
     public static final Item PALM_SIGN = register("palm_sign",

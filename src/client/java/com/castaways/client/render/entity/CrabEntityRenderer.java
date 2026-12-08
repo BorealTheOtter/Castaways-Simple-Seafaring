@@ -27,18 +27,21 @@ public class CrabEntityRenderer extends MobEntityRenderer<CrabEntity, CrabEntity
     }
 
     @Override
-    public void updateRenderState(CrabEntity livingEntity, CrabEntityRenderState livingEntityRenderState, float f) {
-        super.updateRenderState(livingEntity, livingEntityRenderState, f);
-        livingEntityRenderState.scuttleRight = livingEntity.isScuttleRight();
-        livingEntityRenderState.isMoving = livingEntity.isMoving();
+    public void updateRenderState(CrabEntity crabEntity, CrabEntityRenderState crabEntityRenderState, float f) {
+        super.updateRenderState(crabEntity, crabEntityRenderState, f);
+        crabEntityRenderState.idleAnimationState.copyFrom(crabEntity.idleAnimationState);
+        crabEntityRenderState.walkAnimationState.copyFrom(crabEntity.walkAnimationState);
+        crabEntityRenderState.attackAnimationState.copyFrom(crabEntity.attackAnimationState);
+        crabEntityRenderState.scuttleRight = crabEntity.isScuttleRight();
+        crabEntityRenderState.isMoving = crabEntity.isMoving();
 
-        if (livingEntityRenderState.isMoving){
-           float targetOffset = livingEntityRenderState.scuttleRight ? -90.0f : 90.0f;
-           livingEntityRenderState.bodyYaw += targetOffset;
-           livingEntityRenderState.relativeHeadYaw = MathHelper.wrapDegrees(livingEntityRenderState.relativeHeadYaw - targetOffset);
+        if (crabEntityRenderState.isMoving){
+           float targetOffset = crabEntityRenderState.scuttleRight ? -90.0f : 90.0f;
+           crabEntityRenderState.bodyYaw += targetOffset;
+           crabEntityRenderState.relativeHeadYaw = MathHelper.wrapDegrees(crabEntityRenderState.relativeHeadYaw - targetOffset);
         }
 
-        livingEntityRenderState.relativeHeadYaw = MathHelper.clamp(livingEntityRenderState.relativeHeadYaw, -75.0f, 75.0f);
-        livingEntityRenderState.pitch = MathHelper.clamp(livingEntityRenderState.pitch, -60.0f, 25.0f);
+        crabEntityRenderState.relativeHeadYaw = MathHelper.clamp(crabEntityRenderState.relativeHeadYaw, -75.0f, 75.0f);
+        crabEntityRenderState.pitch = MathHelper.clamp(crabEntityRenderState.pitch, -60.0f, 25.0f);
     }
 }

@@ -8,7 +8,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.gen.feature.*;
-import net.minecraft.world.gen.placementmodifier.PlacementModifier;
+import net.minecraft.world.gen.placementmodifier.*;
 
 import java.util.List;
 
@@ -23,10 +23,31 @@ ModPlacedFeatures {
         register(
                 context,
                 PALM_PLACED_KEY,
-                palmConfigured, // <-- THIS binds your specific palm config!
+                palmConfigured,
                 VegetationPlacedFeatures.treeModifiersWithWouldSurvive(
                         PlacedFeatures.createCountExtraModifier(2, 0.1f, 1),
                         ModBlocks.PALM_SAPLING
+                )
+        );
+
+        configuredFeatures = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
+
+        RegistryEntry<ConfiguredFeature<?, ?>> fallenPalmTree =
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.FALLEN_PALM_TREE_KEY);
+
+        context.register(
+                FALLEN_PALM_TREE_PLACED,
+                new PlacedFeature(
+                        fallenPalmTree,
+                        List.of(
+                                RarityFilterPlacementModifier.of(15),
+                                CountPlacementModifier.of(1),
+                                SquarePlacementModifier.of(),
+                                SurfaceWaterDepthFilterPlacementModifier.of(0),
+                                PlacedFeatures.OCEAN_FLOOR_HEIGHTMAP,
+                                BiomePlacementModifier.of(),
+                                PlacedFeatures.wouldSurvive(ModBlocks.PALM_SAPLING)
+                        )
                 )
         );
     }
@@ -34,6 +55,8 @@ ModPlacedFeatures {
     public static RegistryKey<PlacedFeature> registryKey(String name){
         return RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(SimpleSeafaring.MOD_ID, name));
     }
+
+    public static final RegistryKey<PlacedFeature> FALLEN_PALM_TREE_PLACED = RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(SimpleSeafaring.MOD_ID, "fallen_palm_tree"));
 
     private static void register(Registerable<PlacedFeature> context, RegistryKey<PlacedFeature> key, RegistryEntry<ConfiguredFeature<?,?>> configuration, List<PlacementModifier> modifiers){
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
