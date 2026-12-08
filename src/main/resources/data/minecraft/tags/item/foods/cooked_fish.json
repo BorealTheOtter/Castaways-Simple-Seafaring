@@ -1,0 +1,9 @@
+{
+  "values": [
+    "simple-seafaring:cooked_crab_leg",
+    {
+      "id": "#c:foods/cooked_fishes",
+      "required": false
+    }
+  ]
+}

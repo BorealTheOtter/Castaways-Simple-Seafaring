@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "simple-seafaring:crab_leg",
+  "result": {
+    "id": "simple-seafaring:cooked_crab_leg"
+  }
+}

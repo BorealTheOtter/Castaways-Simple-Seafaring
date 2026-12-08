@@ -1,0 +1,9 @@
+{
+  "values": [
+    "simple-seafaring:crab_leg",
+    {
+      "id": "#c:foods/raw_fishes",
+      "required": false
+    }
+  ]
+}
