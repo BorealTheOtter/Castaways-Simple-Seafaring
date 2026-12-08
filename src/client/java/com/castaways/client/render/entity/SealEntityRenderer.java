@@ -1,4 +1,3 @@
-
 package com.castaways.client.render.entity;
 
 import com.castaways.SimpleSeafaring;
