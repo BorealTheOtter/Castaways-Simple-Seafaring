@@ -2,7 +2,6 @@ package com.castaways.world.gen.tree_decoration;
 
 import com.castaways.blocks.CoconutBlock;
 import com.castaways.blocks.ModBlocks;
-import net.minecraft.block.BlockState;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -19,9 +18,7 @@ public class CoconutTreeDecorator extends TreeDecorator {
     }
 
     @Override
-    public void generate(Generator generator) {
-
-    }
+    public void generate(Generator generator) {}
 
     public static void placeCoconuts(TestableWorld world, FoliagePlacer.BlockPlacer placer, Random random, BlockPos pos){
         for (int i = 0; i < 2; i++) {

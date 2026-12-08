@@ -13,7 +13,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRe
 import net.minecraft.client.color.world.BiomeColors;
 import net.minecraft.client.render.BlockRenderLayer;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
-import net.minecraft.world.EntityList;
 import net.minecraft.world.biome.FoliageColors;
 
 public class SimpleSeafaringClient implements ClientModInitializer {

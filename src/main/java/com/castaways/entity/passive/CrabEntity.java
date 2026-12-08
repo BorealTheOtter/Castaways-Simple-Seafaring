@@ -32,8 +32,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.WorldAccess;
 import org.jspecify.annotations.Nullable;
 
-import java.util.logging.Logger;
-
 public class CrabEntity extends AnimalEntity {
     private static final TrackedData<Boolean> SCUTTLE_RIGHT = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     private static final TrackedData<Boolean> IS_MOVING = DataTracker.registerData(CrabEntity.class, TrackedDataHandlerRegistry.BOOLEAN);

@@ -3,7 +3,6 @@ package com.castaways.world;
 import com.castaways.SimpleSeafaring;
 import com.castaways.blocks.ModBlocks;
 import net.minecraft.registry.Registerable;
-import net.minecraft.registry.RegistryEntryLookup;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
