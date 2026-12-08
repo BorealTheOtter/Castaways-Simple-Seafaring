@@ -54,7 +54,7 @@ public class SimpleSeafaring implements ModInitializer {
 				Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
 				SealEntity::canSealSpawn
 		);
-		
+
 		SpawnRestriction.register(
 				ModEntityType.CRAB,
 				SpawnLocationTypes.ON_GROUND,
