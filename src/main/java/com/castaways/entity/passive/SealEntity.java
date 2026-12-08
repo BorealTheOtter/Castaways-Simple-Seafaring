@@ -1,6 +1,7 @@
 package com.castaways.entity.passive;
 
 import com.castaways.entity.ModEntityType;
+import com.castaways.sounds.ModSounds;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.MovementType;
@@ -12,6 +13,7 @@ import net.minecraft.entity.ai.goal.SwimAroundGoal;
 import net.minecraft.entity.ai.goal.WanderAroundGoal;
 import net.minecraft.entity.ai.pathing.AmphibiousSwimNavigation;
 import net.minecraft.entity.ai.pathing.EntityNavigation;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.WaterCreatureEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -21,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -100,5 +103,20 @@ public class SealEntity extends AnimalEntity {
                 world.getBlockState(pos).isOf(Blocks.ICE) ||
                 world.getBlockState(pos).isOf(Blocks.BLUE_ICE) ||
                 world.getBlockState(pos).isOf(Blocks.PACKED_ICE) ? 2.0F : 0.0F;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound(){
+        return ModSounds.SEAL_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source){
+        return ModSounds.SEAL_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound(){
+        return ModSounds.SEAL_DEATH;
     }
 }
