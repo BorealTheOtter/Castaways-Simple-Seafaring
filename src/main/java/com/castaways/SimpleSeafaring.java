@@ -6,18 +6,12 @@ import com.castaways.entity.passive.SealEntity;
 import com.castaways.entity.passive.CrabEntity;
 import com.castaways.item.ModItems;
 import com.castaways.sounds.ModSounds;
-import com.castaways.world.ModPlacedFeatures;
 import com.castaways.world.gen.ModWorldGeneration;
 import com.castaways.world.gen.type.ModFoliagePlacerType;
 import com.castaways.world.gen.type.ModTrunkPlacerType;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.util.Identifier;
-
-import net.minecraft.world.gen.GenerationStep;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,7 +23,6 @@ public class SimpleSeafaring implements ModInitializer {
 	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    
 	@Override
 	public void onInitialize() {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.

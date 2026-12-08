@@ -2,11 +2,8 @@ package com.castaways.world.gen.type;
 
 import com.castaways.SimpleSeafaring;
 import com.castaways.world.gen.trunk.PalmTrunkPlacer;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.world.gen.trunk.StraightTrunkPlacer;
-import net.minecraft.world.gen.trunk.TrunkPlacer;
 import net.minecraft.world.gen.trunk.TrunkPlacerType;
 
 public class ModTrunkPlacerType{

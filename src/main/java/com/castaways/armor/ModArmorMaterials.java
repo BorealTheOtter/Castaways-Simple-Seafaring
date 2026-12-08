@@ -1,6 +1,5 @@
 package com.castaways.armor;
 
-
 import net.minecraft.item.Item;
 import net.minecraft.item.equipment.ArmorMaterial;
 import net.minecraft.item.equipment.EquipmentAsset;
