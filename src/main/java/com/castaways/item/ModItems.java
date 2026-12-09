@@ -136,7 +136,14 @@ public class ModItems {
 
     public static final Item SEAWEED_HEADBAND = register("seaweed_headband",
             Item::new, new Item.Settings()
-                    .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.HEAD).build()));
+                    .maxDamage(EquipmentType.HELMET.getMaxDamage(ModArmorMaterials.SEAWEED.durability()))
+                    .attributeModifiers(ModArmorMaterials.SEAWEED.createAttributeModifiers(EquipmentType.HELMET))
+                    .enchantable(ModArmorMaterials.SEAWEED.enchantmentValue())
+                    .repairable(ModArmorMaterials.SEAWEED.repairIngredient())
+                    .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.HEAD)
+                            .equipSound(ModArmorMaterials.SEAWEED.equipSound())
+                            .build()));
+
 
     public static final Item SEAWEED_SKIRT = register("seaweed_skirt",
             Item::new, new Item.Settings().armor(ModArmorMaterials.SEAWEED, EquipmentType.LEGGINGS));
