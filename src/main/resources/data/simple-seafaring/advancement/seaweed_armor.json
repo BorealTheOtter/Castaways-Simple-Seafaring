@@ -16,7 +16,7 @@
     },
     "has_skirt": {
       "trigger": "minecraft:recipe_crafted",
-      "conditions":  { "recipe_id": "simple-seafaring:seaweed_skirt" }
+      "conditions": { "recipe_id": "simple-seafaring:seaweed_skirt" }
     }
   },
   "requirements": [["has_headband", "has_skirt"]]
